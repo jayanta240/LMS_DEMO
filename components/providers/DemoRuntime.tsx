@@ -76,7 +76,7 @@ function mockPayload(path: string, method: string, body: string) {
   if (path.includes("/certificates")) return { certificates: [{ id: 1, certificate_number: "LMS-DEMO-001", user_name: "Demo Learner", course_title: "Cybersecurity Essentials", company_name: "Cputek Technologies", issued_at: "2026-10-10", status: "issued" }] };
   if (path.includes("/files")) return [{ id: 1, filename: "Employee Handbook.pdf", file_name: "Employee Handbook.pdf", file_type: "pdf", created_at: "2026-10-14" }];
   if (path.includes("/next-employee-id")) return { employee_id: "DEMO-1006", next_employee_id: "DEMO-1006" };
-  if (path.includes("/auth/") || path.includes("/profile")) return { success: true, user: demoUsers[0], ...demoUsers[0] };
+  if (path.includes("/auth/") || path.includes("/profile")) { const demoAdmin = demoUsers.find((user) => user.role === "company_admin") || demoUsers[0]; return { success: true, user: demoAdmin, ...demoAdmin }; }
   if (method === "GET") return [];
   return { success: true, message: "Demo action completed. Changes are not persisted." };
 }
@@ -96,12 +96,12 @@ if (typeof window !== "undefined") {
     };
     w.__lmsDemoFetchInstalled = true;
     const defaults: Record<string, string> = {
-      token: "lms-demo-session", user_id: "1001", role: "super_admin", company_id: "1",
-      department_id: "1", user_name: "Demo Administrator", name: "Demo Administrator",
-      email: "admin@lmsdemo.local", company_name: "Cputek Technologies",
+      token: "lms-demo-session", user_id: "1004", role: "company_admin", company_id: "1",
+      department_id: "3", user_name: "Ananya Roy", name: "Ananya Roy",
+      email: "ananya@demo.local", company_name: "Cputek Technologies",
     };
     Object.entries(defaults).forEach(([key, value]) => {
-      if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+      localStorage.setItem(key, value);
     });
   }
 }

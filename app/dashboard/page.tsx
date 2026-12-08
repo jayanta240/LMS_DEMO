@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 import DashboardLayout from "@/components/layout/DashboardLayout";
 
@@ -50,6 +51,7 @@ function MetricCard({
   icon,
   iconClassName = "bg-amber-50 text-amber-500",
   trend,
+  href,
 }: {
   title: string;
   value: string | number;
@@ -57,9 +59,10 @@ function MetricCard({
   icon: React.ReactNode;
   iconClassName?: string;
   trend?: "up" | "neutral";
+  href: string;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+    <Link href={href} className="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-amber-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-amber-400">
 
       <div className="flex items-start justify-between gap-4">
 
@@ -98,7 +101,7 @@ function MetricCard({
 
       </div>
 
-    </div>
+    </Link>
   );
 }
 
@@ -312,6 +315,7 @@ export default function DashboardPage() {
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
 
           <MetricCard
+            href="/dashboard/employees"
             title={
               role === "super_admin"
                 ? "Total Companies"
@@ -341,6 +345,7 @@ export default function DashboardPage() {
 
 
           <MetricCard
+            href="/dashboard/employees"
             title="Total Users"
             value={
               loading
@@ -354,6 +359,7 @@ export default function DashboardPage() {
 
 
           <MetricCard
+            href="/dashboard/employees"
             title="Active Users"
             value={
               loading
@@ -367,6 +373,7 @@ export default function DashboardPage() {
 
 
           <MetricCard
+            href="/dashboard/courses"
             title="Total Courses"
             value={
               loading
@@ -380,6 +387,7 @@ export default function DashboardPage() {
 
 
           <MetricCard
+            href="/dashboard/files"
             title="Knowledge Files"
             value={
               loading
@@ -401,6 +409,7 @@ export default function DashboardPage() {
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
           <MetricCard
+            href="/dashboard/courses"
             title="Total Learning Hours"
             value={
               loading
@@ -416,6 +425,7 @@ export default function DashboardPage() {
 
 
           <MetricCard
+            href="/dashboard/courses"
             title="Course Completion Rate"
             value={
               loading
@@ -431,6 +441,7 @@ export default function DashboardPage() {
 
 
           <MetricCard
+            href="/dashboard/courses"
             title="Certificates Issued"
             value={
               loading
@@ -444,6 +455,7 @@ export default function DashboardPage() {
 
 
           <MetricCard
+            href="/assistant"
             title="AI Conversations"
             value={
               loading
