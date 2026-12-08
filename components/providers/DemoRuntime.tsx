@@ -101,7 +101,7 @@ if (typeof window !== "undefined") {
       email: "ananya@demo.local", company_name: "Cputek Technologies",
     };
     Object.entries(defaults).forEach(([key, value]) => {
-      if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+      localStorage.setItem(key, value);
     });
   }
 }
