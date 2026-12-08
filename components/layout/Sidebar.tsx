@@ -75,6 +75,16 @@ const companyMenu: MenuItem[] = [
     icon: LayoutDashboard,
   },
   {
+    name: "Certificate Approvals",
+    href: "/dashboard/certificate-approvals",
+    icon: Shield,
+  },
+  {
+    name: "Audit Logs",
+    href: "/dashboard/audit-logs",
+    icon: FolderOpen,
+  },
+  {
     name: "Company Admins",
     href: "/dashboard/company-admins",
     icon: Shield,
@@ -85,6 +95,11 @@ const companyMenu: MenuItem[] = [
     icon: UsersRound,
   },
   {
+    name: "Assign Courses",
+    href: "/dashboard/assign-courses",
+    icon: GraduationCap,
+  },
+  {
     name: "Departments",
     href: "/dashboard/departments",
     icon: Briefcase,
@@ -93,6 +108,11 @@ const companyMenu: MenuItem[] = [
     name: "Department Heads",
     href: "/dashboard/department-heads",
     icon: UserCog,
+  },
+  {
+    name: "Learning & Delivery",
+    href: "/dashboard/learning-delivery",
+    icon: Briefcase,
   },
   {
     name: "Courses",
